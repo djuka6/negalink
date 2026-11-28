@@ -2964,6 +2964,41 @@ p {
   margin-left: auto;
 }
 
+/* Pravni podaci u footeru (obavezni podaci o privrednom subjektu) */
+.footer-legal {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid hsl(var(--nl-border));
+  color: hsl(var(--nl-muted-fg));
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.footer-legal address {
+  font-style: normal;
+}
+
+.footer-legal p {
+  margin: 0;
+}
+
+.footer-legal-name {
+  color: hsl(var(--nl-fg));
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.footer-legal-meta {
+  margin-top: 2px;
+}
+
+@media (max-width: 800px) {
+  .footer-legal {
+    margin-top: 18px;
+    font-size: 10.5px;
+  }
+}
+
 @media (max-width: 800px) {
   .footer-inner {
     flex-wrap: wrap;

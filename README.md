@@ -61,7 +61,8 @@ negalink-website-static/
 
 - **Bez framework-a i bez build-a** — HTML, CSS i jedan `main.js`.
 - **Dve stranice** — `index.html` (landing) i `mogucnosti.html` (pregled svih
-  modula aplikacije) sa zajedničkim headerom i footerom.
+  modula aplikacije) sa zajedničkim headerom i footerom. Footer sadrži i
+  obavezne podatke o pravnom licu (naziv, adresa, PIB, MB, datum osnivanja).
 - **Sticky header** — zaglavlje ostaje na vrhu pri skrolovanju, a
   `scroll-padding-top` (i mobilni override) sprečava da cilj anchor linka
   završi ispod njega. `css/mogucnosti.css`, `css/pricing.css`,
