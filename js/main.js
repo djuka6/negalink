@@ -1642,11 +1642,48 @@
   }
 
   /* Inicijalizacija stranice (ponovo se poziva posle svake promene) --------- */
+  function initFounderReveal() {
+    var items = document.querySelectorAll('[data-founder-reveal]');
+    if (!items.length) {
+      return;
+    }
+
+    if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+      items.forEach(function (item) {
+        item.classList.remove('is-reveal-pending');
+        item.classList.add('is-visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries, currentObserver) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          entry.target.classList.remove('is-reveal-pending');
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    items.forEach(function (item, index) {
+      item.style.setProperty('--founder-delay', index * 90 + 'ms');
+      item.classList.add('is-reveal-pending');
+      observer.observe(item);
+    });
+  }
+
   function initPage() {
     initHeroCarousel();
     initMoments();
     initForm();
     initDeviceIllustration();
+    initFounderReveal();
   }
 
   initMobileMenu();
