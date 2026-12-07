@@ -226,6 +226,14 @@ Za **Azure Static Web Apps**:
 - `staticwebapp.config.json` se automatski primenjuje i sadrži CSP i sigurnosne
   headere.
 
+Za **Netlify (preporučeno)**:
+
+- poveži privatni GitHub repo `djuka6/negalink-website-static`;
+- build command ostavi prazno;
+- publish directory: `.` (koren repoa);
+- Netlify automatski servira `404.html` i izdaje besplatan SSL sertifikat;
+- custom domen se dodaje u Netlify, a DNS zapisi u Loopia-i uz obavezno čuvanje MX zapisa.
+
 Za **Loopia / klasičan shared hosting**:
 
 - uploadovati sadržaj foldera (ne ceo repo) u web root, npr. `public_html`,
