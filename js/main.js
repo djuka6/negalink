@@ -547,7 +547,8 @@
 
     var homeName = form.elements.homeName;
     var email = form.elements.email;
-    var success = form.querySelector('.form-success');
+    var signupGrid = form.closest('.signup-grid');
+    var signupSuccess = document.querySelector('[data-signup-success]');
     var submitError = form.querySelector('#form-submit-error');
     var submitButton = form.querySelector('button[type="submit"]');
     var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
@@ -621,8 +622,9 @@
     }
 
     function hideSuccess() {
-      if (success) {
-        success.hidden = true;
+      if (signupSuccess) {
+        signupSuccess.hidden = true;
+        signupSuccess.classList.remove('is-visible');
       }
       if (submitError) {
         submitError.hidden = true;
@@ -767,9 +769,19 @@
           packageInput.value = '';
         }
         hideSuccess();
-        if (success) {
-          success.hidden = false;
-          success.focus({ preventScroll: true });
+        if (signupGrid) {
+          signupGrid.hidden = true;
+        }
+        if (signupSuccess) {
+          signupSuccess.hidden = false;
+          window.requestAnimationFrame(function () {
+            signupSuccess.classList.add('is-visible');
+            signupSuccess.focus({ preventScroll: true });
+            signupSuccess.scrollIntoView({
+              behavior: reduceMotion.matches ? 'auto' : 'smooth',
+              block: 'center',
+            });
+          });
         }
       } catch (error) {
         showSubmitError(
