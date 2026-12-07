@@ -151,11 +151,14 @@ negalink-website-static/
   su `.apps-showcase*` i `.device-illustration*` u `css/styles.css`.
   Ilustracija se skalira sa širinom kolone, na tabletima prelazi u punu
   širinu, a mobilni prikaz pojednostavljuje dashboard.
-- **Kontakt forma** — validira naziv doma i email, prikazuje greške i otvara
-  korisnikov email klijent preko `mailto:` linka. Klik na „Izaberite ...“ u
-  paketima prenosi izabrani paket u formu i u telo mejla; telefon
-  `069 172 0038` je dostupan u kontaktu i u formi. Podaci se ne čuvaju na
-  sajtu.
+- **Kontakt forma** — validira naziv doma i email, prikazuje greške i šalje
+  upit na Formspree endpoint bez otvaranja novog taba; posle uspeha prikazuje
+  potvrdu sa portretom. Klik na „Izaberite ...“ u paketima prenosi izabrani
+  paket u formu i u telo mejla; telefon `069 172 0038` je dostupan u kontaktu
+  i u formi. Podaci se ne čuvaju na sajtu.
+- **Honeypot zaštita** — skriveno polje `data-form-trap`; ako ga bot popuni,
+  slanje se prekida pre Formspree poziva. Normalni korisnici ga ne vide i ne
+  mogu da ga fokusiraju.
 - **Godina u footeru** — `main.js` je postavlja na trenutnu godinu, uz statički
   fallback `2026`.
 - **Pristupačnost** — skip-link, vidljiv fokus, `aria-pressed` na momentima,

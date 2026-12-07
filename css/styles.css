@@ -3008,6 +3008,27 @@ p {
   border-color: hsl(var(--nl-danger));
 }
 
+.signup-form .form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.signup-form .form-trap input {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+
 .signup-form .form-button {
   width: 100%;
   margin-top: 12px;

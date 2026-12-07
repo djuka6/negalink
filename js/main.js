@@ -553,6 +553,7 @@
     var submitButton = form.querySelector('button[type="submit"]');
     var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
     var formEndpoint = (form.getAttribute('data-form-endpoint') || '').trim();
+    var formTrap = form.querySelector('[data-form-trap]');
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     var packageSummary = form.querySelector('[data-package-summary]');
@@ -709,6 +710,12 @@
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+
+      // Honeypot: skriveno polje koje normalni korisnici ne popunjavaju.
+      if (formTrap && formTrap.value.trim()) {
+        return;
+      }
+
       hideSuccess();
 
       var firstInvalid = validate();
