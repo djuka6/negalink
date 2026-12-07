@@ -2855,7 +2855,7 @@ p {
   overflow: hidden;
   aspect-ratio: 3 / 4;
   background: hsl(var(--nl-primary-fg) / 0.1);
-  border-radius: var(--nl-radius);
+  border-radius: 8px;
 }
 
 .signup-success__media img {
