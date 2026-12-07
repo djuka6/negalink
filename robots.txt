@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-# Ako se domen promeni, ažurirati i public/sitemap.xml.
+# Ako se domen promeni, ažurirati i sitemap.xml.
 Sitemap: https://negalink.rs/sitemap.xml

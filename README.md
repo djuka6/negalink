@@ -204,7 +204,8 @@ Sav tekst je direktno u HTML fajlovima:
 
 - `index.html` sadrži title, description, canonical, Open Graph i Twitter meta
   tagove.
-- `robots.txt` dozvoljava indeksiranje, `sitemap.xml` sadrži početnu stranu.
+- `robots.txt` dozvoljava indeksiranje, `sitemap.xml` sadrži početnu,
+  stranicu mogućnosti i politiku privatnosti.
 - **Ako se domen promeni**, ažurirati canonical/OG URL-ove, `robots.txt`,
   `sitemap.xml` i `manifest.json` po potrebi.
 - `og:image` trenutno koristi `logo512.png`. Preporuka: dodati namensku
@@ -229,6 +230,8 @@ Za **Loopia / klasičan shared hosting**:
 - uploadovati sadržaj foldera (ne ceo repo) u web root, npr. `public_html`,
 - `staticwebapp.config.json` se ignoriše; CSP i sigurnosni headeri se po
   potrebi dodaju kroz `.htaccess`,
+- `.htaccess` je već dodat i prosleđuje nepostojeće rute na `404.html`; ako
+  Loopia ne podržava `.htaccess`, isto podesiti u kontrolnom panelu,
 - sajt otvarati preko HTTP/HTTPS domena — `file://` ima animacije, ali ne i
   soft navigaciju bez reload-a.
 
@@ -244,7 +247,8 @@ Ako se koristi CI/CD, dovoljan je korak koji kopira folder na hosting; nema
   samo prvi (admin) slajd; KPI kartice, strelice i detaljni prikazi ne rade.
   Prelasci između stranica tada rade kao klasično učitavanje dokumenata, bez
   „bez reload-a“ ponašanja opisanog iznad.
-- **Forma ne čuva podatke** — otvara email klijent (`mailto`).
+- **Forma ne čuva podatke na sajtu** — šalje ih na Formspree endpoint; podaci
+  se obrađuju kroz Formspree i email, u skladu sa `privatnost.html`.
 - **Cene na sajtu i backend billing nisu usklađene** — sajt prikazuje nova tri
   paketa (15.000 / 20.000 / 34.000 RSD), a backend seed još ima četiri paketa
   (16.999 / 22.999 / 39.999 / 49.999 RSD, uključujući Enterprise Plus).
