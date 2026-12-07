@@ -3401,3 +3401,118 @@ main.page-transition.is-page-entered .cap-map {
   animation-delay: 180ms;
 }
 
+/* Pravne stranice ---------------------------------------------------------- */
+.legal-page {
+  padding: 72px 0 96px;
+}
+
+.legal-page__inner {
+  max-width: 880px;
+}
+
+.legal-page h1 {
+  max-width: 720px;
+  margin: 18px 0 0;
+  color: hsl(var(--nl-fg));
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.legal-page__updated {
+  margin: 18px 0 0;
+  color: hsl(var(--nl-muted-fg));
+  font-size: 12px;
+}
+
+.legal-page__lead {
+  margin: 34px 0 0;
+  color: hsl(var(--nl-fg));
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.legal-page section {
+  margin-top: 38px;
+}
+
+.legal-page h2 {
+  margin: 0 0 12px;
+  color: hsl(var(--nl-fg));
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.legal-page p,
+.legal-page li {
+  color: hsl(var(--nl-muted-fg));
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.legal-page p {
+  margin: 0 0 14px;
+}
+
+.legal-page ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.legal-page li + li {
+  margin-top: 6px;
+}
+
+.legal-page a {
+  color: hsl(var(--nl-fg));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-page__back {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid hsl(var(--nl-border));
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+
+.footer-legal-links a {
+  color: hsl(var(--nl-fg));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signup-form .form-privacy {
+  margin-top: 2px;
+}
+
+@media (max-width: 800px) {
+  .legal-page {
+    padding: 50px 0 72px;
+  }
+
+  .legal-page__lead {
+    margin-top: 24px;
+    font-size: 15px;
+  }
+
+  .legal-page h2 {
+    font-size: 20px;
+  }
+
+  .legal-page section {
+    margin-top: 30px;
+  }
+}
+

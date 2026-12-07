@@ -34,6 +34,8 @@ Zatim otvori `http://localhost:4173/`.
 negalink-website-static/
 ├── index.html                  # landing strana
 ├── mogucnosti.html             # stranica sa svim mogućnostima aplikacije
+├── privatnost.html             # politika privatnosti kontakt forme
+├── 404.html                    # stranica za nepostojeće rute
 ├── css/
 │   ├── styles.css              # zajednički stilovi (brend, header, footer, landing)
 │   ├── pricing.css             # paketi i cene
