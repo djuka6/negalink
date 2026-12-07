@@ -46,8 +46,8 @@ negalink-website-static/
 ├── assets/
 │   ├── negalink-logo.png
 │   ├── negalink-logo-light.png
-│   ├── nega-poverenje.jpg       # fotografija nege (sekcija „Šta je NegaLink“)
-│   └── djordje.jpg              # arhivirani portret (trenutno se ne koristi)
+│   └── nega-poverenje.jpg       # fotografija nege (sekcija „Šta je NegaLink“)
+├── djordje.jpg                  # portret u panelu potvrde posle slanja upita
 ├── favicon.ico / apple-touch-icon.png / logo192.png / logo512.png
 ├── manifest.json
 ├── robots.txt / sitemap.xml
@@ -179,7 +179,7 @@ Sav tekst je direktno u HTML fajlovima:
 5. Sekcija „Šta je NegaLink“ — naslov, uvodni tekst, fotografija
    (`assets/nega-poverenje.jpg`) i četiri kartice su u `index.html`
    (`.about`), a stilovi u `css/styles.css` (`.about*`).
-   Portret `assets/djordje.jpg` je arhiviran i trenutno se ne prikazuje.
+   Portret `djordje.jpg` prikazuje se u panelu potvrde posle uspešnog slanja forme.
 6. Cene i paketi — sekcija `#paketi` u `index.html`; iznosi i rasponi su u
    `.price-card__price` / `.price-card__range`, a stilovi u `css/pricing.css`.
 7. Logo — zameni `assets/negalink-logo.png` (i favicon/logo fajlove po potrebi).
