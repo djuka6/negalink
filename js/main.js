@@ -538,7 +538,7 @@
     });
   }
 
-  /* Kontakt / slanje upita (mailto) --------------------------------------- */
+  /* Kontakt / slanje upita preko Formspree endpointa (bez novog taba) ------- */
   function initForm() {
     var form = document.querySelector('.signup-form');
     if (!form) {
@@ -548,8 +548,10 @@
     var homeName = form.elements.homeName;
     var email = form.elements.email;
     var success = form.querySelector('.form-success');
-    var successLink = success ? success.querySelector('a') : null;
-    var contactEmail = form.getAttribute('data-contact-email') || 'kontakt@negalink.rs';
+    var submitError = form.querySelector('#form-submit-error');
+    var submitButton = form.querySelector('button[type="submit"]');
+    var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
+    var formEndpoint = (form.getAttribute('data-form-endpoint') || '').trim();
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     var packageSummary = form.querySelector('[data-package-summary]');
@@ -622,6 +624,18 @@
       if (success) {
         success.hidden = true;
       }
+      if (submitError) {
+        submitError.hidden = true;
+        submitError.textContent = '';
+      }
+    }
+
+    function showSubmitError(message) {
+      if (!submitError) {
+        return;
+      }
+      submitError.textContent = message;
+      submitError.hidden = false;
     }
 
     function setPackage(name, price) {
@@ -691,8 +705,9 @@
       packageClear.addEventListener('click', clearPackage);
     }
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      hideSuccess();
 
       var firstInvalid = validate();
       if (firstInvalid) {
@@ -700,40 +715,74 @@
         return;
       }
 
-      var bodyLines = [
-        'Naziv doma: ' + homeName.value.trim(),
-        'Kontakt mejl: ' + email.value.trim(),
-      ];
-
-      if (selectedPackage) {
-        bodyLines.push(
-          'Izabrani paket: ' +
-            selectedPackage.name +
-            (selectedPackage.price ? ' — ' + selectedPackage.price : '')
+      if (!formEndpoint) {
+        showSubmitError(
+          'Slanje trenutno nije dostupno. Pozovite nas na 069 172 0038.'
         );
+        return;
       }
 
-      bodyLines.push('', 'Želim da povežem svoj dom sa NegaLink-om.');
-
-      var body = bodyLines.join('\n');
+      var packageValue = selectedPackage
+        ? selectedPackage.name +
+          (selectedPackage.price ? ' — ' + selectedPackage.price : '')
+        : '';
       var subject =
         'Upit za NegaLink — ' +
         homeName.value.trim() +
         (selectedPackage ? ' (' + selectedPackage.name + ')' : '');
-      var href =
-        'mailto:' +
-        contactEmail +
-        '?subject=' +
-        encodeURIComponent(subject) +
-        '&body=' +
-        encodeURIComponent(body);
+      var formData = new FormData();
+      formData.append('homeName', homeName.value.trim());
+      formData.append('email', email.value.trim());
+      formData.append('package', packageValue);
+      formData.append('_replyto', email.value.trim());
+      formData.append('_subject', subject);
+      formData.append('page', window.location.href);
 
-      if (success && successLink) {
-        successLink.href = href;
-        success.hidden = false;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Šaljem...';
       }
 
-      window.location.href = href;
+      try {
+        var response = await fetch(formEndpoint, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+          },
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            'Slanje nije uspelo. Pokušajte ponovo ili nas pozovite na 069 172 0038.'
+          );
+        }
+
+        form.reset();
+        selectedPackage = null;
+        if (packageSummary) {
+          packageSummary.hidden = true;
+        }
+        if (packageInput) {
+          packageInput.value = '';
+        }
+        hideSuccess();
+        if (success) {
+          success.hidden = false;
+          success.focus({ preventScroll: true });
+        }
+      } catch (error) {
+        showSubmitError(
+          error && error.message
+            ? error.message
+            : 'Slanje nije uspelo. Pokušajte ponovo ili nas pozovite na 069 172 0038.'
+        );
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonHtml;
+        }
+      }
     });
   }
 

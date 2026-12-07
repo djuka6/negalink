@@ -2924,6 +2924,15 @@ p {
   margin-top: 2px;
 }
 
+.form-success__avatar {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .form-success strong {
   display: block;
   font-size: 12px;
