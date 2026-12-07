@@ -33,6 +33,7 @@ Zatim otvori `http://localhost:4173/`.
 ```
 negalink-website-static/
 ├── index.html                  # landing strana
+├── softver-za-domove-za-stare.html # SEO stranica za glavnu frazu
 ├── mogucnosti.html             # stranica sa svim mogućnostima aplikacije
 ├── privatnost.html             # politika privatnosti kontakt forme
 ├── 404.html                    # stranica za nepostojeće rute

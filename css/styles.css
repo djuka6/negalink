@@ -3466,7 +3466,7 @@ main.page-transition.is-page-entered .cap-map {
   margin-top: 6px;
 }
 
-.legal-page a {
+.legal-page a:not(.button) {
   color: hsl(var(--nl-fg));
   font-weight: 600;
   text-decoration: underline;
@@ -3495,6 +3495,94 @@ main.page-transition.is-page-entered .cap-map {
 
 .signup-form .form-privacy {
   margin-top: 2px;
+}
+
+.about__more {
+  margin: 16px 0 0;
+}
+
+.about__more a {
+  color: hsl(var(--nl-fg));
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--nl-accent));
+  text-underline-offset: 4px;
+}
+
+.seo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 4px;
+}
+
+.seo-actions .button {
+  justify-content: center;
+}
+
+.button-secondary,
+.button-secondary:hover {
+  color: hsl(var(--nl-fg));
+  background: transparent;
+  border-color: hsl(var(--nl-fg) / 0.35);
+}
+
+.button-secondary:hover {
+  color: hsl(var(--nl-primary-fg));
+  background: hsl(var(--nl-fg));
+  border-color: hsl(var(--nl-fg));
+}
+
+.seo-page ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.seo-page li {
+  color: hsl(var(--nl-muted-fg));
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.faq-item {
+  margin-top: 14px;
+  padding: 18px 20px;
+  background: hsl(var(--nl-primary-fg));
+  border: 1px solid hsl(var(--nl-border));
+  border-radius: var(--nl-radius);
+}
+
+.faq-item h3 {
+  margin: 0;
+  color: hsl(var(--nl-fg));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.faq-item p {
+  margin: 7px 0 0;
+}
+
+.seo-cta {
+  margin-top: 42px;
+  padding: 28px;
+  background: hsl(var(--nl-shift-bg));
+  border: 1px solid hsl(var(--nl-border));
+  border-radius: var(--nl-radius);
+}
+
+.seo-cta h2 {
+  margin-top: 0;
+}
+
+.seo-cta p {
+  max-width: 620px;
+}
+
+.seo-cta .button {
+  margin-top: 6px;
 }
 
 @media (max-width: 800px) {
